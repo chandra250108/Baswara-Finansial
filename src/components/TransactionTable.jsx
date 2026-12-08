@@ -1,13 +1,22 @@
 import { dataTransaksi } from "../data/dummyData";
-import { Button } from "./ui/button"; // Ini komponen dari Shadcn UI yang tadi diinstal
+import { Button } from "./ui/button"; 
+import { useNavigate } from "react-router-dom"; // Tambahan untuk navigasi
 
 export default function TransactionTable() {
+  const navigate = useNavigate(); // Inisialisasi fungsi navigasi
+
   return (
     <div className="bg-white rounded-xl shadow-sm p-6 mt-12">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-gray-800">Riwayat Transaksi Terakhir</h2>
-        {/* Menggunakan Button dari Shadcn */}
-        <Button className="bg-blue-600 hover:bg-blue-700">+ Tambah Transaksi</Button>
+        
+        {/* Tombol ini sekarang sudah diberi onClick untuk pindah ke halaman /transaksi */}
+        <Button 
+          onClick={() => navigate("/transaksi")} 
+          className="bg-blue-600 hover:bg-blue-700"
+        >
+          + Tambah Transaksi
+        </Button>
       </div>
       
       <div className="overflow-x-auto">
@@ -21,7 +30,6 @@ export default function TransactionTable() {
             </tr>
           </thead>
           <tbody className="text-gray-700 text-sm">
-            {/* Looping data menggunakan map */}
             {dataTransaksi.map((trx) => (
               <tr key={trx.id} className="border-b border-gray-100 hover:bg-gray-50">
                 <td className="py-4 px-4">{trx.tanggal}</td>

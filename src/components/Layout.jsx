@@ -1,6 +1,11 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 
 export default function Layout() {
+    const navigate = useNavigate();
+    const handleLogout = () => {
+    localStorage.removeItem("token"); // Hapus token
+    navigate("/login"); // Kembali ke login
+    };
   return (
     <div className="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
       <header className="bg-white shadow-md sticky top-0 z-50">
@@ -18,6 +23,11 @@ export default function Layout() {
                 <li><Link to="/profil" className="hover:text-blue-600 transition">Profil</Link></li>
                 <li><Link to="/pengaturan" className="hover:text-blue-600 transition">Pengaturan</Link></li>
                 <li><Link to="/bantuan" className="hover:text-blue-600 transition">Bantuan</Link></li>
+                <li>
+                <button onClick={handleLogout} className="text-red-500 hover:text-red-700 font-semibold transition">
+                    Logout
+                </button>
+                </li>
             </ul>
           </nav>
         </div>
